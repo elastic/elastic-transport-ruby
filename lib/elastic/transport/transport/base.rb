@@ -50,6 +50,7 @@ module Elastic
         def initialize(arguments = {}, &block)
           @state_mutex = Mutex.new
           @ca_pin_mutex = Mutex.new
+          @ca_file = nil
 
           @hosts       = arguments[:hosts]   || []
           @options     = arguments[:options] || {}
