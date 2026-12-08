@@ -1,7 +1,10 @@
+## 8.6.2
+
+- Fixes `ca_fingerprint` with Faraday 2.16. The check for the `verify_hostname` SSL option now uses `Faraday::SSLOptions.method_defined?` instead of `Faraday::SSLOptions.members`, which comes from `Struct`. Faraday 2.16 no longer builds its options classes on `Struct`.
+
 ## 8.6.1
 
 - Fixes an `instance variable @ca_file not initialized` warning in verbose mode (`ruby -w`) on Ruby versions before 3.0, such as JRuby 9.3. The transport now initializes the instance variable used by `ca_fingerprint` when it is created.
-- Fixes `ca_fingerprint` with Faraday 2.16. The check for the `verify_hostname` SSL option now uses `Faraday::SSLOptions.method_defined?` instead of `Faraday::SSLOptions.members`, which comes from `Struct`. Faraday 2.16 no longer builds its options classes on `Struct`.
 
 ## 8.6.0
 
