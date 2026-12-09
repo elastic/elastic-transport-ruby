@@ -30,14 +30,12 @@ group :development, :test do
   gem 'ostruct'
   if defined?(JRUBY_VERSION)
     gem 'pry-nav'
-    gem 'json', '< 3' if JRUBY_VERSION.start_with?('9.4.')
     gem 'manticore', platform: :jruby
     gem 'base64'
   else
     gem 'async-http-faraday'
     gem 'curb'
     gem 'faraday-patron'
-    gem 'oj', '>= 3.17.3', '< 4'
     gem 'debug'
   end
   gem 'rspec'
