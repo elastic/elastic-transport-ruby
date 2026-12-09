@@ -16,13 +16,13 @@
 # under the License.
 
 require 'faraday'
-require 'multi_json'
+require 'json'
 require 'time'
 require 'uri'
 require 'zlib'
 
 require 'elastic/transport/transport/loggable'
-require 'elastic/transport/transport/serializer/multi_json'
+require 'elastic/transport/transport/serializer/json'
 require 'elastic/transport/transport/sniffer'
 require 'elastic/transport/transport/response'
 require 'elastic/transport/transport/errors'

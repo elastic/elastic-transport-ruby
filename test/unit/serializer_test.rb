@@ -21,17 +21,35 @@ class Elastic::Transport::Transport::SerializerTest < Minitest::Test
 
   context "Serializer" do
 
-    should "use MultiJSON by default" do
-      if Gem.loaded_specs['multi_json'].version < Gem::Version.create('1.21.0')
-        ::MultiJson.expects(:load)
-        ::MultiJson.expects(:dump)
-      else
-        ::MultiJSON.expects(:parse)
-        ::MultiJSON.expects(:generate)
-      end
+    should "use JSON by default" do
+      ::JSON.expects(:parse).with('{}')
+      ::JSON.expects(:generate).with({})
 
-      Elastic::Transport::Transport::Serializer::MultiJson.new.load('{}')
-      Elastic::Transport::Transport::Serializer::MultiJson.new.dump({})
+      Elastic::Transport::Transport::Serializer::JSON.new.load('{}')
+      Elastic::Transport::Transport::Serializer::JSON.new.dump({})
+    end
+
+    should "pass options to JSON.parse" do
+      result = Elastic::Transport::Transport::Serializer::JSON.new.load('{"foo":"bar"}', symbolize_names: true)
+      assert_equal({ foo: 'bar' }, result)
+    end
+
+    should "use JSON.pretty_generate when pretty option is true without mutating options" do
+      options = { pretty: true }.freeze
+      result = Elastic::Transport::Transport::Serializer::JSON.new.dump({ foo: 'bar' }, options)
+      assert_equal("{\n  \"foo\": \"bar\"\n}", result)
+    end
+
+    should "pass extra options with pretty: true to JSON.pretty_generate" do
+      options = { pretty: true, indent: '    ' }.freeze
+      result = Elastic::Transport::Transport::Serializer::JSON.new.dump({ foo: 'bar' }, options)
+      assert_equal("{\n    \"foo\": \"bar\"\n}", result)
+    end
+
+    should "use JSON.generate when pretty option is explicitly false" do
+      options = { pretty: false }.freeze
+      result = Elastic::Transport::Transport::Serializer::JSON.new.dump({ foo: 'bar' }, options)
+      assert_equal('{"foo":"bar"}', result)
     end
 
   end

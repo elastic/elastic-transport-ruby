@@ -1,3 +1,7 @@
+## Unreleased
+
+- **Breaking:** Replaces `multi_json` with the standard Ruby `json` gem as the default serializer (`Elastic::Transport::Transport::Serializer::JSON`), removing `Elastic::Transport::Transport::Serializer::MultiJson` and the `multi_json` dependency. Custom serializers can still be configured via `:serializer_class` or `:serializer`. ([issues/136](https://github.com/elastic/elastic-transport-ruby/issues/136))
+
 ## 8.6.2
 
 - Fixes `ca_fingerprint` with Faraday 2.16. The check for the `verify_hostname` SSL option now uses `Faraday::SSLOptions.method_defined?` instead of `Faraday::SSLOptions.members`, which comes from `Struct`. Faraday 2.16 no longer builds its options classes on `Struct`.

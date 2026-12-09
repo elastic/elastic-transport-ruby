@@ -29,35 +29,37 @@ module Elastic
           end
         end
 
-        # A default JSON serializer (using [MultiJSON](http://rubygems.org/gems/multi_json))
+        # A default JSON serializer (using the standard Ruby `json` library)
         #
-        class MultiJson
+        class JSON
           include Base
 
           # De-serialize a Hash from JSON string
           #
           def load(string, options = {})
-            if deprecated_gem_version_loaded?
-              ::MultiJson.load(string, options)
+            if options.nil? || options.empty?
+              ::JSON.parse(string)
             else
-              ::MultiJSON.parse(string, options)
+              ::JSON.parse(string, **options)
             end
           end
 
           # Serialize a Hash to JSON string
           #
           def dump(object, options = {})
-            if deprecated_gem_version_loaded?
-              ::MultiJson.dump(object, options)
+            return ::JSON.generate(object) if options.nil? || options.empty?
+
+            if options.key?(:pretty)
+              pretty = options[:pretty]
+              opts = options.reject { |key, _| key == :pretty }
+              if pretty
+                opts.empty? ? ::JSON.pretty_generate(object) : ::JSON.pretty_generate(object, opts)
+              else
+                opts.empty? ? ::JSON.generate(object) : ::JSON.generate(object, opts)
+              end
             else
-              ::MultiJSON.generate(object, options)
+              ::JSON.generate(object, options)
             end
-          end
-
-          private
-
-          def deprecated_gem_version_loaded?
-            Gem.loaded_specs['multi_json'].version < Gem::Version.create('1.21.0')
           end
         end
       end
